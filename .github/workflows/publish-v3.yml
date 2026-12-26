@@ -1,0 +1,45 @@
+name: Publish HyperCity v3
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-v3.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract dist zip over root
+        run: |
+          set -euo pipefail
+          test -f hypercity-pixi-dist.zip
+          rm -rf /tmp/hypercity-dist
+          mkdir -p /tmp/hypercity-dist
+          unzip -q hypercity-pixi-dist.zip -d /tmp/hypercity-dist
+          if [ -f /tmp/hypercity-dist/index.html ]; then
+            SRC=/tmp/hypercity-dist
+          else
+            INDEX=$(find /tmp/hypercity-dist -name index.html | head -n 1)
+            test -n "$INDEX"
+            SRC=$(dirname "$INDEX")
+          fi
+          echo "Dist source: $SRC"
+          ls -la "$SRC"
+          test -f "$SRC/index.html"
+          rm -rf assets
+          cp "$SRC/index.html" index.html
+          if [ -d "$SRC/assets" ]; then
+            cp -R "$SRC/assets" assets
+          fi
+          rm -f hypercity-pixi-dist.zip
+          rm -f .github/workflows/publish-v3.yml
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Publish HyperCity v3"
+          git push
