@@ -1,0 +1,35 @@
+name: Publish HyperCity v4
+on: push
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract v4 dist to repo root
+        run: |
+          set -eux
+          rm -rf /tmp/dist
+          mkdir -p /tmp/dist
+          unzip -q hypercity-pixi-dist.zip -d /tmp/dist
+          SRC=/tmp/dist
+          if [ ! -f "$SRC/index.html" ]; then
+            FOUND=$(find /tmp/dist -maxdepth 3 -name index.html | head -n 1)
+            test -n "$FOUND"
+            SRC=$(dirname "$FOUND")
+          fi
+          ls -la "$SRC"
+          rm -rf assets index.html
+          cp "$SRC/index.html" index.html
+          if [ -d "$SRC/assets" ]; then cp -R "$SRC/assets" assets; fi
+          rm -f hypercity-pixi-dist.zip
+          rm -f .github/workflows/publish-hypercity-v4.yml
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Publish HyperCity v4"
+          git push
