@@ -1,0 +1,28 @@
+name: Extract dist zip
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-dist.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and publish
+        run: |
+          rm -rf /tmp/dist && mkdir -p /tmp/dist
+          unzip -o hypercity-pixi-dist.zip -d /tmp/dist
+          SRC=/tmp/dist
+          if [ ! -f "$SRC/index.html" ]; then SRC=$(find /tmp/dist -maxdepth 2 -name index.html -printf '%h\n' | head -1); fi
+          echo "Source: $SRC"; ls -la "$SRC"
+          rm -rf assets index.html
+          cp -R "$SRC"/. .
+          rm -f hypercity-pixi-dist.zip
+          rm -rf .github/workflows/extract-dist.yml
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Publish hypercity v7 build" || echo "No changes"
+          git push
