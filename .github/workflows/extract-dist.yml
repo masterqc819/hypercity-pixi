@@ -1,0 +1,32 @@
+name: Extract dist
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-dist.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract HyperCity v5 to root
+        run: |
+          set -e
+          rm -rf assets index.html /tmp/dist
+          mkdir -p /tmp/dist
+          unzip -o hypercity-pixi-dist.zip -d /tmp/dist
+          if [ -f /tmp/dist/index.html ]; then
+            cp -a /tmp/dist/. .
+          else
+            inner=$(find /tmp/dist -maxdepth 3 -name index.html | head -n 1)
+            test -n "$inner"
+            cp -a "$(dirname "$inner")/." .
+          fi
+          rm -f hypercity-pixi-dist.zip .github/workflows/extract-dist.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish HyperCity v5"
+          git push
