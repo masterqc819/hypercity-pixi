@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>HyperCity — cyberpunk hotel</title>  <script type="module" crossorigin src="./assets/index-DDkOLAfs.js"></script>
+<title>HyperCity — cyberpunk hotel</title>  <script type="module" crossorigin src="./assets/index-BW5kYicR.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/CanvasPool-DCdVFkcO.js">
   <link rel="modulepreload" crossorigin href="./assets/State-BtrmQ-On.js">
   <link rel="modulepreload" crossorigin href="./assets/canvasUtils-CUoQA6TC.js">
@@ -13,7 +13,7 @@
   <link rel="modulepreload" crossorigin href="./assets/GraphicsContext-BD2qhIQh.js">
   <link rel="modulepreload" crossorigin href="./assets/Graphics-tGkhPef6.js">
   <link rel="modulepreload" crossorigin href="./assets/TextStyle-CNJA_xO4.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BmV-7tJm.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-Cnj3BTc-.css">
 </head>
 <body>
 <div id="stage" aria-label="HyperCity room"></div>
@@ -34,8 +34,8 @@
   <div class="login-card">
     <div class="logo">⚡ HyperCity</div>
     <p class="tagline">The cyberpunk hotel. Your room, your crew, your neon.</p>
-    <div class="hotel-meta"><span class="online-pill"><i></i><span id="onlineCount">Demo rooms open</span></span><span class="version-pill">v9 NeoKai</span></div>
-    <div class="news-card"><b>Hotel news</b><span>95 furni · kitchens &amp; living rooms · dice table · floor plan editor. Build your neon room.</span></div>
+    <div class="hotel-meta"><span class="online-pill"><i></i><span id="onlineCount">Demo rooms open</span></span><span class="version-pill">v10 · NeoKai + protocol v2</span></div>
+    <div class="news-card"><b>Hotel news</b><span>v10: friends, groups, marketplace, daily rewards, mini-games, quests &amp; badges, Wired rules. 95 furni · NeoKai wardrobe · locker #13.</span></div>
     <label>Username <input id="user" autocomplete="username" maxlength="24" placeholder="Yan"></label>
     <label>Password <input id="pass" type="password" autocomplete="current-password" placeholder="••••••••"></label>
     <div class="row">
@@ -69,6 +69,7 @@
     <button data-panel="inventory" data-tip="Inventory" title="Inventory"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0v11a2 2 0 01-2 2H8a2 2 0 01-2-2z"/><path d="M9 8V6a3 3 0 016 0v2M9 13h6v5H9z"/></svg></span><small>Stuff</small><span class="dot" hidden></span></button>
     <button data-panel="friends" data-tip="People" title="People"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 15.2c2.8.2 5 1.9 5 4.8"/></svg></span><small>People</small><span class="dot" hidden></span></button>
     <button data-panel="actions" data-tip="Actions" title="Actions"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 21v-7L5.5 9.5a1.8 1.8 0 013-1.9L10 10V4a1.7 1.7 0 013.4 0v6V3.5a1.7 1.7 0 013.4 0V10l1-2.5a1.8 1.8 0 013.3 1.4L19 15c-.8 3.6-3 6-6.5 6z"/></svg></span><small>Actions</small><span class="dot" hidden></span></button>
+    <button data-panel="more" data-tip="More: games, quests, market" title="More"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9.3l-4.2 3.9 1.1 5.8L12 16.2 7.1 19l1.1-5.8L4 9.3l5.8-1z"/></svg></span><small>More</small><span class="dot" hidden></span></button>
     <button data-panel="settings" data-tip="Settings" title="Settings"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><small>Settings</small><span class="dot" hidden></span></button>
   </div>
 </nav>
@@ -80,6 +81,8 @@
 
 <div id="infostand" hidden></div>
 <aside id="chatLog" hidden><div class="chatlog-head"><b>Chat history</b><button id="chatLogClose" aria-label="Close chat history">✕</button></div><div id="chatLogBody"><p class="note">No messages yet.</p></div></aside>
+<div id="eventSlot" hidden></div>
+<div id="furniTip" hidden></div>
 <div id="toast" hidden></div>
 <div id="placeHint" hidden>Click a tile to place · Esc to cancel</div>
 
