@@ -1,0 +1,27 @@
+name: Extract HyperCity dist
+on:
+  push:
+    paths:
+      - ".github/workflows/extract-dist.yml"
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip dist
+        run: |
+          set -e
+          unzip -o hypercity-pixi-dist.zip
+          rm hypercity-pixi-dist.zip
+          rm -rf .github
+          touch .nojekyll
+          ls -la
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Publish HyperCity client v10"
+          git push
