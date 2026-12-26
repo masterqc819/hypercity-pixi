@@ -1,0 +1,31 @@
+name: publish-v11
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-v11.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and publish
+        run: |
+          set -e
+          test -f hypercity-pixi-dist.zip
+          rm -rf /tmp/dist && mkdir -p /tmp/dist
+          unzip -q hypercity-pixi-dist.zip -d /tmp/dist
+          if [ -d /tmp/dist/dist ]; then SRC=/tmp/dist/dist; else SRC=/tmp/dist; fi
+          test -f "$SRC/index.html"
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name README.md -exec rm -rf {} +
+          cp -a "$SRC"/. .
+          touch .nojekyll
+          rm -f hypercity-pixi-dist.zip
+          rm -rf .github
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish HyperCity Pixi v11" || echo "nothing to commit"
+          git push
