@@ -1,0 +1,22 @@
+name: Extract dist
+on:
+  push:
+    paths: ['.github/workflows/extract-dist.yml']
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip to root
+        run: |
+          rm -rf assets index.html
+          unzip -o hypercity-pixi-dist.zip -d .
+          rm hypercity-pixi-dist.zip
+          rm .github/workflows/extract-dist.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish new HyperCity client (extract dist)"
+          git push
