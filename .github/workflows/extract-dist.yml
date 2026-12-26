@@ -1,0 +1,33 @@
+name: Extract dist
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-dist.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and publish dist to repo root
+        run: |
+          set -e
+          rm -rf dist-extract && mkdir dist-extract
+          unzip -o hypercity-pixi-dist.zip -d dist-extract
+          echo "--- extracted tree ---"
+          find dist-extract -maxdepth 2 | head -50
+          SRC=$(dirname "$(find dist-extract -name index.html | head -1)")
+          echo "Source dir: $SRC"
+          test -n "$SRC"
+          rm -rf assets index.html
+          cp -R "$SRC"/. .
+          rm -rf dist-extract hypercity-pixi-dist.zip .github/workflows/extract-dist.yml
+          ls -la
+      - name: Commit published site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish HyperCity v6 to repo root" || echo "nothing to commit"
+          git push
