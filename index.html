@@ -2,19 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HyperCity — cyberpunk hotel</title>
-<meta name="theme-color" content="#070b1a">  <script type="module" crossorigin src="./assets/index-CRS749_h.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/CanvasPool-DCdVFkcO.js">
-  <link rel="modulepreload" crossorigin href="./assets/State-BtrmQ-On.js">
-  <link rel="modulepreload" crossorigin href="./assets/canvasUtils-CUoQA6TC.js">
-  <link rel="modulepreload" crossorigin href="./assets/Cache-DpjU-MFj.js">
-  <link rel="modulepreload" crossorigin href="./assets/getPo2TextureFromSource-nfGo-oXq.js">
-  <link rel="modulepreload" crossorigin href="./assets/BatchableSprite-BSeVbLEN.js">
-  <link rel="modulepreload" crossorigin href="./assets/GCManagedHash-a4OtHsWd.js">
-  <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-lc8XkycB.js">
-  <link rel="modulepreload" crossorigin href="./assets/GraphicsContext-BD2qhIQh.js">
-  <link rel="modulepreload" crossorigin href="./assets/Graphics-tGkhPef6.js">
-  <link rel="modulepreload" crossorigin href="./assets/TextStyle-CNJA_xO4.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-13-IDdQr.css">
+<meta name="theme-color" content="#070b1a">  <script type="module" crossorigin src="./assets/index-BZmWQzMN.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/pixi-xyfIRNWR.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BR9TNWhP.css">
 </head>
 <body>
 <div id="stage" aria-label="HyperCity room"></div>
@@ -27,6 +17,7 @@
     <span class="cur shards" title="Shards"><i></i><b id="curShards">0</b><button class="cur-plus" data-cur="shards" title="Get more shards — open Catalogue" aria-label="Open catalogue for shards">+</button></span>
     <span class="cur sparks" title="Sparks"><i></i><b id="curSparks">0</b><button class="cur-plus" data-cur="sparks" title="Get more sparks — open Catalogue" aria-label="Open catalogue for sparks">+</button></span>
   </div>
+  <button id="bellBtn" title="Notifications" aria-label="Notifications"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 004 0"/></svg><span id="bellBadge" hidden></span></button>
   <button id="launcherBtn" title="Back to launcher (session kept)">⌂ Launcher</button><div id="status">offline</div>
 </header>
 
@@ -47,7 +38,7 @@
         <div class="launcher-brand">
           <div class="logo">⚡ HyperCity</div>
           <p class="tagline">The cyberpunk hotel. Your room, your crew, your neon.</p>
-          <div class="hotel-meta"><span class="online-pill"><i></i><span id="onlineCount">Demo rooms open</span></span><span class="version-pill">v16 · Visual polish</span></div>
+          <div class="hotel-meta"><span class="online-pill"><i></i><span id="onlineCount">Demo rooms open</span></span><span class="version-pill">v17 · Living City</span></div>
         </div>
         <div id="launcherAuth" class="login-card">
           <div class="auth-tabs" role="tablist" aria-label="Account">
@@ -74,7 +65,7 @@
           <div id="launcherRooms" class="launcher-rooms" aria-label="Busiest rooms"></div>
         </div>
       </div>
-      <div class="launcher-ticker"><span id="launcherTicker">v16 Visual polish · hi-res furni · animated rooms · Jobs pack · Neon Pulse · 95 furni · locker #13</span><span id="launcherFriends" class="launcher-friends"></span></div>
+      <div class="launcher-ticker"><span id="launcherTicker">v17 Living City · pets + auras · day/night sky · taller walls · quality modes · Jobs pack · 95 furni · locker #13</span><span id="launcherFriends" class="launcher-friends"></span></div>
     </div>
     <aside class="launcher-side">
       <div class="launcher-profile">
@@ -88,7 +79,7 @@
       </div>
       <h2 class="launcher-side-title">Today in HyperCity</h2>
       <div id="launcherToday" class="launcher-today"></div>
-      <button id="launcherUpdateBtn" class="launcher-update"><b id="launcherUpdateTitle">Checking for updates…</b><span id="launcherUpdateText">v16 · Visual polish — auto-update is on.</span></button>
+      <button id="launcherUpdateBtn" class="launcher-update"><b id="launcherUpdateTitle">Checking for updates…</b><span id="launcherUpdateText">v17 · Living City — auto-update is on.</span></button>
       <p class="fine">Original cyberpunk world · Made in Québec by Yan</p>
     </aside>
   </div>
@@ -121,7 +112,9 @@
   <div id="comboChip" hidden></div>
   <div id="emoteRow" role="group" aria-label="Quick emotes"></div>
   <button id="vibeBtn" title="Room vibe — tap to change (your screen only)">☾ Chill</button>
+  <button id="skyBtn" title="Sky mood — tap to change (your screen only)">☾ Night</button>
 </div>
+<div id="fpsOverlay" hidden aria-hidden="true"></div>
 <button id="funHud" hidden title="Neon Pulse — fun quest, streak and combos"></button>
 <div id="partyBanner" hidden aria-live="polite"></div>
 <div id="roomWipe" hidden aria-hidden="true"></div>
@@ -135,6 +128,7 @@
 <aside id="chatLog" hidden><div class="chatlog-head"><b>Chat history</b><button id="chatLogClose" aria-label="Close chat history">✕</button></div><div id="chatLogBody"><p class="note">No messages yet.</p></div></aside>
 <div id="eventSlot" hidden></div>
 <div id="furniTip" hidden></div>
+<div id="reconnectChip" hidden role="status" aria-live="polite"></div>
 <div id="toast" hidden role="status" aria-live="polite"></div>
 <section id="onboard" hidden aria-label="Getting started tour">
   <div class="onboard-head"><b id="onboardTitle">Welcome</b><span id="onboardStep">1/6</span></div>

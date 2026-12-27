@@ -1,402 +1,364 @@
 {
-  "meta": {
-    "cell": [
-      128,
-      192
-    ],
-    "pivot": [
-      64,
-      180
-    ],
-    "logicalCell": [
-      64,
-      96
-    ],
-    "displayScale": 0.5,
-    "supersample": 2,
-    "directions": [
-      "S",
-      "SE",
-      "E",
-      "NE",
-      "N",
-      "NO",
-      "O",
-      "SO"
-    ],
-    "animations": {
-      "idle": {
-        "frames": 4,
-        "fps": 6
-      },
-      "walk": {
-        "frames": 8,
-        "fps": 10
-      },
-      "sit": {
-        "frames": 2,
-        "fps": 4
-      },
-      "wave": {
-        "frames": 4,
-        "fps": 8
-      },
-      "dance": {
-        "frames": 4,
-        "fps": 8
-      }
-    },
-    "rowsPerItem": 40,
-    "columns": 8,
-    "rowOrder": "per layer chunk: idle,walk,sit,wave,dance x S,SE,E,NE,N,NO,O,SO (row 0 = idle S)",
-    "compositeOrder": [
-      "base",
-      "bottom",
-      "top",
-      "shoes",
-      "face",
-      "hair",
-      "accessory"
-    ],
-    "tintNote": "Pixi tint multiplies RGB. Base skin mid grey #b8b8b8, clothes/hair white-to-grey: tint brighter than target. Face is fixed colour, do not tint."
-  },
-  "layers": {
-    "base": {
-      "kind": "base",
-      "label": "Grey base body",
-      "tintable": true,
-      "row": 0,
-      "chunk": 0
-    },
-    "face": {
-      "kind": "face",
-      "label": "Face",
-      "tintable": false,
-      "row": 0,
-      "chunk": 1
-    },
-    "hair-spiky": {
-      "kind": "hair",
-      "label": "Spiky hair",
-      "tintable": true,
-      "row": 0,
-      "chunk": 2
-    },
-    "hair-long": {
-      "kind": "hair",
-      "label": "Long hair",
-      "tintable": true,
-      "row": 0,
-      "chunk": 3
-    },
-    "hair-mohawk": {
-      "kind": "hair",
-      "label": "Mohawk",
-      "tintable": true,
-      "row": 0,
-      "chunk": 4
-    },
-    "hair-bun": {
-      "kind": "hair",
-      "label": "Bun",
-      "tintable": true,
-      "row": 0,
-      "chunk": 5
-    },
-    "hair-cap-hair": {
-      "kind": "hair",
-      "label": "Short flat hair",
-      "tintable": true,
-      "row": 0,
-      "chunk": 6
-    },
-    "hair-curly": {
-      "kind": "hair",
-      "label": "Curly puffs",
-      "tintable": true,
-      "row": 0,
-      "chunk": 7
-    },
-    "top-hoodie": {
-      "kind": "top",
-      "label": "Hoodie",
-      "tintable": true,
-      "row": 0,
-      "chunk": 8
-    },
-    "top-tee": {
-      "kind": "top",
-      "label": "T-shirt",
-      "tintable": true,
-      "row": 0,
-      "chunk": 9
-    },
-    "top-jacket": {
-      "kind": "top",
-      "label": "Open jacket",
-      "tintable": true,
-      "row": 0,
-      "chunk": 10
-    },
-    "top-tank": {
-      "kind": "top",
-      "label": "Tank top",
-      "tintable": true,
-      "row": 0,
-      "chunk": 11
-    },
-    "top-sweater": {
-      "kind": "top",
-      "label": "Turtleneck sweater",
-      "tintable": true,
-      "row": 0,
-      "chunk": 12
-    },
-    "bottom-pants": {
-      "kind": "bottom",
-      "label": "Pants",
-      "tintable": true,
-      "row": 0,
-      "chunk": 13
-    },
-    "bottom-shorts": {
-      "kind": "bottom",
-      "label": "Shorts",
-      "tintable": true,
-      "row": 0,
-      "chunk": 14
-    },
-    "bottom-skirt": {
-      "kind": "bottom",
-      "label": "Skirt",
-      "tintable": true,
-      "row": 0,
-      "chunk": 15
-    },
-    "bottom-cargo": {
-      "kind": "bottom",
-      "label": "Cargo pants",
-      "tintable": true,
-      "row": 0,
-      "chunk": 16
-    },
-    "shoes-sneakers": {
-      "kind": "shoes",
-      "label": "Sneakers",
-      "tintable": true,
-      "row": 0,
-      "chunk": 17
-    },
-    "shoes-boots": {
-      "kind": "shoes",
-      "label": "Boots",
-      "tintable": true,
-      "row": 0,
-      "chunk": 18
-    },
-    "acc-glasses": {
-      "kind": "accessory",
-      "label": "Glasses",
-      "tintable": true,
-      "row": 0,
-      "chunk": 19
-    },
-    "acc-mask": {
-      "kind": "accessory",
-      "label": "Cyber mask",
-      "tintable": true,
-      "row": 0,
-      "chunk": 20
-    },
-    "acc-cap": {
-      "kind": "accessory",
-      "label": "Cap",
-      "tintable": true,
-      "row": 0,
-      "chunk": 21
-    },
-    "acc-headphones": {
-      "kind": "accessory",
-      "label": "Headphones",
-      "tintable": true,
-      "row": 0,
-      "chunk": 22
-    },
-    "hair-bob": {
-      "kind": "hair",
-      "label": "Bob cut",
-      "tintable": true,
-      "row": 0,
-      "chunk": 23
-    },
-    "hair-ponytail": {
-      "kind": "hair",
-      "label": "Ponytail",
-      "tintable": true,
-      "row": 0,
-      "chunk": 24
-    },
-    "hair-afro": {
-      "kind": "hair",
-      "label": "Afro",
-      "tintable": true,
-      "row": 0,
-      "chunk": 25
-    },
-    "top-cyber-vest": {
-      "kind": "top",
-      "label": "Cyber vest",
-      "tintable": true,
-      "row": 0,
-      "chunk": 26
-    },
-    "top-blazer": {
-      "kind": "top",
-      "label": "Blazer",
-      "tintable": true,
-      "row": 0,
-      "chunk": 27
-    },
-    "bottom-jeans": {
-      "kind": "bottom",
-      "label": "Jeans",
-      "tintable": true,
-      "row": 0,
-      "chunk": 28
-    },
-    "shoes-hightops": {
-      "kind": "shoes",
-      "label": "High-top sneakers",
-      "tintable": true,
-      "row": 0,
-      "chunk": 29
-    },
-    "acc-visor": {
-      "kind": "accessory",
-      "label": "Neon visor",
-      "tintable": true,
-      "row": 0,
-      "chunk": 30
-    },
-    "acc-star-shades": {
-      "kind": "accessory",
-      "label": "Star shades",
-      "tintable": true,
-      "row": 0,
-      "chunk": 31
-    },
-    "hair-neokai": {
-      "kind": "hair",
-      "label": "NeoKai wild spikes",
-      "tintable": true,
-      "row": 0,
-      "chunk": 32
-    },
-    "top-neokai-jacket": {
-      "kind": "top",
-      "label": "NeoKai tech jacket",
-      "tintable": false,
-      "row": 0,
-      "chunk": 33
-    },
-    "bottom-neokai-pants": {
-      "kind": "bottom",
-      "label": "NeoKai tech pants",
-      "tintable": false,
-      "row": 0,
-      "chunk": 34
-    },
-    "shoes-neokai-runners": {
-      "kind": "shoes",
-      "label": "NeoKai runners",
-      "tintable": false,
-      "row": 0,
-      "chunk": 35
-    },
-    "acc-neck-headphones": {
-      "kind": "accessory",
-      "label": "Neck headphones",
-      "tintable": false,
-      "row": 0,
-      "chunk": 36
-    }
-  },
-  "chunks": [
-    "avatar-layer-base.webp",
-    "avatar-layer-face.webp",
-    "avatar-layer-hair-spiky.webp",
-    "avatar-layer-hair-long.webp",
-    "avatar-layer-hair-mohawk.webp",
-    "avatar-layer-hair-bun.webp",
-    "avatar-layer-hair-cap-hair.webp",
-    "avatar-layer-hair-curly.webp",
-    "avatar-layer-top-hoodie.webp",
-    "avatar-layer-top-tee.webp",
-    "avatar-layer-top-jacket.webp",
-    "avatar-layer-top-tank.webp",
-    "avatar-layer-top-sweater.webp",
-    "avatar-layer-bottom-pants.webp",
-    "avatar-layer-bottom-shorts.webp",
-    "avatar-layer-bottom-skirt.webp",
-    "avatar-layer-bottom-cargo.webp",
-    "avatar-layer-shoes-sneakers.webp",
-    "avatar-layer-shoes-boots.webp",
-    "avatar-layer-acc-glasses.webp",
-    "avatar-layer-acc-mask.webp",
-    "avatar-layer-acc-cap.webp",
-    "avatar-layer-acc-headphones.webp",
-    "avatar-layer-hair-bob.webp",
-    "avatar-layer-hair-ponytail.webp",
-    "avatar-layer-hair-afro.webp",
-    "avatar-layer-top-cyber-vest.webp",
-    "avatar-layer-top-blazer.webp",
-    "avatar-layer-bottom-jeans.webp",
-    "avatar-layer-shoes-hightops.webp",
-    "avatar-layer-acc-visor.webp",
-    "avatar-layer-acc-star-shades.webp",
-    "avatar-layer-hair-neokai.webp",
-    "avatar-layer-top-neokai-jacket.webp",
-    "avatar-layer-bottom-neokai-pants.webp",
-    "avatar-layer-shoes-neokai-runners.webp",
-    "avatar-layer-acc-neck-headphones.webp"
+ "meta": {
+  "cell": [
+   128,
+   192
   ],
-  "chunksPng": [
-    "avatar-layer-base.png",
-    "avatar-layer-face.png",
-    "avatar-layer-hair-spiky.png",
-    "avatar-layer-hair-long.png",
-    "avatar-layer-hair-mohawk.png",
-    "avatar-layer-hair-bun.png",
-    "avatar-layer-hair-cap-hair.png",
-    "avatar-layer-hair-curly.png",
-    "avatar-layer-top-hoodie.png",
-    "avatar-layer-top-tee.png",
-    "avatar-layer-top-jacket.png",
-    "avatar-layer-top-tank.png",
-    "avatar-layer-top-sweater.png",
-    "avatar-layer-bottom-pants.png",
-    "avatar-layer-bottom-shorts.png",
-    "avatar-layer-bottom-skirt.png",
-    "avatar-layer-bottom-cargo.png",
-    "avatar-layer-shoes-sneakers.png",
-    "avatar-layer-shoes-boots.png",
-    "avatar-layer-acc-glasses.png",
-    "avatar-layer-acc-mask.png",
-    "avatar-layer-acc-cap.png",
-    "avatar-layer-acc-headphones.png",
-    "avatar-layer-hair-bob.png",
-    "avatar-layer-hair-ponytail.png",
-    "avatar-layer-hair-afro.png",
-    "avatar-layer-top-cyber-vest.png",
-    "avatar-layer-top-blazer.png",
-    "avatar-layer-bottom-jeans.png",
-    "avatar-layer-shoes-hightops.png",
-    "avatar-layer-acc-visor.png",
-    "avatar-layer-acc-star-shades.png",
-    "avatar-layer-hair-neokai.png",
-    "avatar-layer-top-neokai-jacket.png",
-    "avatar-layer-bottom-neokai-pants.png",
-    "avatar-layer-shoes-neokai-runners.png",
-    "avatar-layer-acc-neck-headphones.png"
-  ]
+  "pivot": [
+   64,
+   180
+  ],
+  "logicalCell": [
+   64,
+   96
+  ],
+  "displayScale": 0.5,
+  "supersample": 2,
+  "directions": [
+   "S",
+   "SE",
+   "E",
+   "NE",
+   "N",
+   "NO",
+   "O",
+   "SO"
+  ],
+  "animations": {
+   "idle": {
+    "frames": 4,
+    "fps": 6
+   },
+   "walk": {
+    "frames": 8,
+    "fps": 10
+   },
+   "sit": {
+    "frames": 2,
+    "fps": 4
+   },
+   "wave": {
+    "frames": 4,
+    "fps": 8
+   },
+   "dance": {
+    "frames": 4,
+    "fps": 8
+   }
+  },
+  "rowsPerItem": 40,
+  "columns": 8,
+  "rowOrder": "per layer chunk: idle,walk,sit,wave,dance x S,SE,E,NE,N,NO,O,SO (row 0 = idle S)",
+  "compositeOrder": [
+   "base",
+   "bottom",
+   "top",
+   "shoes",
+   "face",
+   "hair",
+   "accessory"
+  ],
+  "tintNote": "Pixi tint multiplies RGB. Base skin mid grey #b8b8b8, clothes/hair white-to-grey: tint brighter than target. Face is fixed colour, do not tint."
+ },
+ "layers": {
+  "base": {
+   "kind": "base",
+   "label": "Grey base body",
+   "tintable": true,
+   "row": 0,
+   "chunk": 0
+  },
+  "face": {
+   "kind": "face",
+   "label": "Face",
+   "tintable": false,
+   "row": 0,
+   "chunk": 1
+  },
+  "hair-spiky": {
+   "kind": "hair",
+   "label": "Spiky hair",
+   "tintable": true,
+   "row": 0,
+   "chunk": 2
+  },
+  "hair-long": {
+   "kind": "hair",
+   "label": "Long hair",
+   "tintable": true,
+   "row": 0,
+   "chunk": 3
+  },
+  "hair-mohawk": {
+   "kind": "hair",
+   "label": "Mohawk",
+   "tintable": true,
+   "row": 0,
+   "chunk": 4
+  },
+  "hair-bun": {
+   "kind": "hair",
+   "label": "Bun",
+   "tintable": true,
+   "row": 0,
+   "chunk": 5
+  },
+  "hair-cap-hair": {
+   "kind": "hair",
+   "label": "Short flat hair",
+   "tintable": true,
+   "row": 0,
+   "chunk": 6
+  },
+  "hair-curly": {
+   "kind": "hair",
+   "label": "Curly puffs",
+   "tintable": true,
+   "row": 0,
+   "chunk": 7
+  },
+  "top-hoodie": {
+   "kind": "top",
+   "label": "Hoodie",
+   "tintable": true,
+   "row": 0,
+   "chunk": 8
+  },
+  "top-tee": {
+   "kind": "top",
+   "label": "T-shirt",
+   "tintable": true,
+   "row": 0,
+   "chunk": 9
+  },
+  "top-jacket": {
+   "kind": "top",
+   "label": "Open jacket",
+   "tintable": true,
+   "row": 0,
+   "chunk": 10
+  },
+  "top-tank": {
+   "kind": "top",
+   "label": "Tank top",
+   "tintable": true,
+   "row": 0,
+   "chunk": 11
+  },
+  "top-sweater": {
+   "kind": "top",
+   "label": "Turtleneck sweater",
+   "tintable": true,
+   "row": 0,
+   "chunk": 12
+  },
+  "bottom-pants": {
+   "kind": "bottom",
+   "label": "Pants",
+   "tintable": true,
+   "row": 0,
+   "chunk": 13
+  },
+  "bottom-shorts": {
+   "kind": "bottom",
+   "label": "Shorts",
+   "tintable": true,
+   "row": 0,
+   "chunk": 14
+  },
+  "bottom-skirt": {
+   "kind": "bottom",
+   "label": "Skirt",
+   "tintable": true,
+   "row": 0,
+   "chunk": 15
+  },
+  "bottom-cargo": {
+   "kind": "bottom",
+   "label": "Cargo pants",
+   "tintable": true,
+   "row": 0,
+   "chunk": 16
+  },
+  "shoes-sneakers": {
+   "kind": "shoes",
+   "label": "Sneakers",
+   "tintable": true,
+   "row": 0,
+   "chunk": 17
+  },
+  "shoes-boots": {
+   "kind": "shoes",
+   "label": "Boots",
+   "tintable": true,
+   "row": 0,
+   "chunk": 18
+  },
+  "acc-glasses": {
+   "kind": "accessory",
+   "label": "Glasses",
+   "tintable": true,
+   "row": 0,
+   "chunk": 19
+  },
+  "acc-mask": {
+   "kind": "accessory",
+   "label": "Cyber mask",
+   "tintable": true,
+   "row": 0,
+   "chunk": 20
+  },
+  "acc-cap": {
+   "kind": "accessory",
+   "label": "Cap",
+   "tintable": true,
+   "row": 0,
+   "chunk": 21
+  },
+  "acc-headphones": {
+   "kind": "accessory",
+   "label": "Headphones",
+   "tintable": true,
+   "row": 0,
+   "chunk": 22
+  },
+  "hair-bob": {
+   "kind": "hair",
+   "label": "Bob cut",
+   "tintable": true,
+   "row": 0,
+   "chunk": 23
+  },
+  "hair-ponytail": {
+   "kind": "hair",
+   "label": "Ponytail",
+   "tintable": true,
+   "row": 0,
+   "chunk": 24
+  },
+  "hair-afro": {
+   "kind": "hair",
+   "label": "Afro",
+   "tintable": true,
+   "row": 0,
+   "chunk": 25
+  },
+  "top-cyber-vest": {
+   "kind": "top",
+   "label": "Cyber vest",
+   "tintable": true,
+   "row": 0,
+   "chunk": 26
+  },
+  "top-blazer": {
+   "kind": "top",
+   "label": "Blazer",
+   "tintable": true,
+   "row": 0,
+   "chunk": 27
+  },
+  "bottom-jeans": {
+   "kind": "bottom",
+   "label": "Jeans",
+   "tintable": true,
+   "row": 0,
+   "chunk": 28
+  },
+  "shoes-hightops": {
+   "kind": "shoes",
+   "label": "High-top sneakers",
+   "tintable": true,
+   "row": 0,
+   "chunk": 29
+  },
+  "acc-visor": {
+   "kind": "accessory",
+   "label": "Neon visor",
+   "tintable": true,
+   "row": 0,
+   "chunk": 30
+  },
+  "acc-star-shades": {
+   "kind": "accessory",
+   "label": "Star shades",
+   "tintable": true,
+   "row": 0,
+   "chunk": 31
+  },
+  "hair-neokai": {
+   "kind": "hair",
+   "label": "NeoKai wild spikes",
+   "tintable": true,
+   "row": 0,
+   "chunk": 32
+  },
+  "top-neokai-jacket": {
+   "kind": "top",
+   "label": "NeoKai tech jacket",
+   "tintable": false,
+   "row": 0,
+   "chunk": 33
+  },
+  "bottom-neokai-pants": {
+   "kind": "bottom",
+   "label": "NeoKai tech pants",
+   "tintable": false,
+   "row": 0,
+   "chunk": 34
+  },
+  "shoes-neokai-runners": {
+   "kind": "shoes",
+   "label": "NeoKai runners",
+   "tintable": false,
+   "row": 0,
+   "chunk": 35
+  },
+  "acc-neck-headphones": {
+   "kind": "accessory",
+   "label": "Neck headphones",
+   "tintable": false,
+   "row": 0,
+   "chunk": 36
+  }
+ },
+ "chunks": [
+  "avatar-layer-base.webp",
+  "avatar-layer-face.webp",
+  "avatar-layer-hair-spiky.webp",
+  "avatar-layer-hair-long.webp",
+  "avatar-layer-hair-mohawk.webp",
+  "avatar-layer-hair-bun.webp",
+  "avatar-layer-hair-cap-hair.webp",
+  "avatar-layer-hair-curly.webp",
+  "avatar-layer-top-hoodie.webp",
+  "avatar-layer-top-tee.webp",
+  "avatar-layer-top-jacket.webp",
+  "avatar-layer-top-tank.webp",
+  "avatar-layer-top-sweater.webp",
+  "avatar-layer-bottom-pants.webp",
+  "avatar-layer-bottom-shorts.webp",
+  "avatar-layer-bottom-skirt.webp",
+  "avatar-layer-bottom-cargo.webp",
+  "avatar-layer-shoes-sneakers.webp",
+  "avatar-layer-shoes-boots.webp",
+  "avatar-layer-acc-glasses.webp",
+  "avatar-layer-acc-mask.webp",
+  "avatar-layer-acc-cap.webp",
+  "avatar-layer-acc-headphones.webp",
+  "avatar-layer-hair-bob.webp",
+  "avatar-layer-hair-ponytail.webp",
+  "avatar-layer-hair-afro.webp",
+  "avatar-layer-top-cyber-vest.webp",
+  "avatar-layer-top-blazer.webp",
+  "avatar-layer-bottom-jeans.webp",
+  "avatar-layer-shoes-hightops.webp",
+  "avatar-layer-acc-visor.webp",
+  "avatar-layer-acc-star-shades.webp",
+  "avatar-layer-hair-neokai.webp",
+  "avatar-layer-top-neokai-jacket.webp",
+  "avatar-layer-bottom-neokai-pants.webp",
+  "avatar-layer-shoes-neokai-runners.webp",
+  "avatar-layer-acc-neck-headphones.webp"
+ ],
+ "chunksPng": []
 }
