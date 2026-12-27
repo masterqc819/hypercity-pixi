@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>HyperCity — cyberpunk hotel</title>  <script type="module" crossorigin src="./assets/index-C8Q4B6G7.js"></script>
+<title>HyperCity — cyberpunk hotel</title>
+<meta name="theme-color" content="#070b1a">  <script type="module" crossorigin src="./assets/index-CRS749_h.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/CanvasPool-DCdVFkcO.js">
   <link rel="modulepreload" crossorigin href="./assets/State-BtrmQ-On.js">
   <link rel="modulepreload" crossorigin href="./assets/canvasUtils-CUoQA6TC.js">
@@ -13,7 +14,7 @@
   <link rel="modulepreload" crossorigin href="./assets/GraphicsContext-BD2qhIQh.js">
   <link rel="modulepreload" crossorigin href="./assets/Graphics-tGkhPef6.js">
   <link rel="modulepreload" crossorigin href="./assets/TextStyle-CNJA_xO4.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-SWt6_ZxV.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-13-IDdQr.css">
 </head>
 <body>
 <div id="stage" aria-label="HyperCity room"></div>
@@ -26,30 +27,72 @@
     <span class="cur shards" title="Shards"><i></i><b id="curShards">0</b><button class="cur-plus" data-cur="shards" title="Get more shards — open Catalogue" aria-label="Open catalogue for shards">+</button></span>
     <span class="cur sparks" title="Sparks"><i></i><b id="curSparks">0</b><button class="cur-plus" data-cur="sparks" title="Get more sparks — open Catalogue" aria-label="Open catalogue for sparks">+</button></span>
   </div>
-  <div id="status">offline</div>
+  <button id="launcherBtn" title="Back to launcher (session kept)">⌂ Launcher</button><div id="status">offline</div>
 </header>
 
-<section id="loginView">
-  <div class="login-shade"></div>
-  <div class="login-card">
-    <div class="logo">⚡ HyperCity</div>
-    <p class="tagline">The cyberpunk hotel. Your room, your crew, your neon.</p>
-    <div class="hotel-meta"><span class="online-pill"><i></i><span id="onlineCount">Demo rooms open</span></span><span class="version-pill">v14 · Jobs pack</span></div>
-    <div class="news-card"><b>Hotel news</b><span>v14: Jobs is now a system pack with a strict contract — see exactly what it creates (capped sparks/credits), spends (nothing) and what happens if it is disabled (shifts cancel clean, earned rewards kept). Plus hi-res characters, Neon Pulse, room jobs, 95 furni · NeoKai wardrobe · locker #13.</span></div>
-    <label>Username <input id="user" autocomplete="username" maxlength="24" placeholder="Yan"></label>
-    <label>Password <input id="pass" type="password" autocomplete="current-password" placeholder="••••••••"></label>
-    <div class="row">
-      <button id="login" class="primary">Enter hotel</button>
-      <button id="register">Register</button>
-      <button id="resume">Resume</button>
+<section id="loginView" aria-label="HyperCity launcher">
+  <div class="launcher-shell">
+    <nav class="launcher-rail" aria-label="Launcher">
+      <div class="launcher-mark" aria-hidden="true">⚡</div>
+      <button data-launch="home" class="active"><span>⌂</span><small>Home</small></button>
+      <button data-launch="navigator"><span>◎</span><small>Rooms</small></button>
+      <button data-launch="friends"><span>◉</span><small>Friends</small></button>
+      <button data-launch="catalogue"><span>▣</span><small>Shop</small></button>
+      <button data-launch="settings"><span>⚙</span><small>Settings</small></button>
+      <button id="launcherLogout" hidden><span>↩</span><small>Log out</small></button>
+    </nav>
+    <div class="launcher-main">
+      <div class="launcher-hero">
+        <div class="launcher-hero-shade"></div>
+        <div class="launcher-brand">
+          <div class="logo">⚡ HyperCity</div>
+          <p class="tagline">The cyberpunk hotel. Your room, your crew, your neon.</p>
+          <div class="hotel-meta"><span class="online-pill"><i></i><span id="onlineCount">Demo rooms open</span></span><span class="version-pill">v16 · Visual polish</span></div>
+        </div>
+        <div id="launcherAuth" class="login-card">
+          <div class="auth-tabs" role="tablist" aria-label="Account">
+            <button id="authTabLogin" class="active" role="tab" aria-selected="true">Log in</button>
+            <button id="authTabRegister" role="tab" aria-selected="false">Register</button>
+          </div>
+          <label>Username <input id="user" autocomplete="username" maxlength="24" placeholder="Yan" autocapitalize="none" spellcheck="false"></label>
+          <label>Password <span class="pass-wrap"><input id="pass" type="password" autocomplete="current-password" placeholder="••••••••"><button id="passToggle" type="button" aria-label="Show password">Show</button></span></label>
+          <p id="authHint" class="auth-hint">Same account as the game and PC launcher. No second login after PLAY.</p>
+          <div class="row">
+            <button id="login" class="primary">Log in &amp; play</button>
+            <button id="register">Create account</button>
+            <button id="resume" hidden>Resume</button>
+          </div>
+          <button id="demo" class="ghost">Offline demo — visit the rooms</button>
+          <details class="server-box"><summary>Server</summary>
+            <label>WebSocket URL <input id="server" autocomplete="off" spellcheck="false"></label>
+          </details>
+          <p id="loginMsg" class="msg" role="alert"></p>
+        </div>
+        <div id="launcherHome" hidden>
+          <button id="launcherPlay" class="launcher-play">▶ PLAY</button>
+          <p id="launcherPlaySub" class="launcher-play-sub">Enter Neon Lobby</p>
+          <div id="launcherRooms" class="launcher-rooms" aria-label="Busiest rooms"></div>
+        </div>
+      </div>
+      <div class="launcher-ticker"><span id="launcherTicker">v16 Visual polish · hi-res furni · animated rooms · Jobs pack · Neon Pulse · 95 furni · locker #13</span><span id="launcherFriends" class="launcher-friends"></span></div>
     </div>
-    <button id="demo" class="ghost">Offline demo — visit the rooms</button>
-    <details class="server-box"><summary>Server</summary>
-      <label>WebSocket URL <input id="server" autocomplete="off" spellcheck="false"></label>
-    </details>
-    <p id="loginMsg" class="msg"></p>
-    <p class="fine">Original cyberpunk world · Made in Québec by Yan</p>
+    <aside class="launcher-side">
+      <div class="launcher-profile">
+        <div id="launcherAvatar" aria-hidden="true"></div>
+        <div class="launcher-profile-meta"><b id="launcherName">Guest</b><small id="launcherSub">Log in or register to play online</small></div>
+      </div>
+      <div class="launcher-balances">
+        <span class="cur credits"><i></i><b id="launcherCredits">—</b><small>Credits</small></span>
+        <span class="cur sparks"><i></i><b id="launcherSparks">—</b><small>Sparks</small></span>
+        <span class="cur shards"><i></i><b id="launcherShards">—</b><small>Shards</small></span>
+      </div>
+      <h2 class="launcher-side-title">Today in HyperCity</h2>
+      <div id="launcherToday" class="launcher-today"></div>
+      <button id="launcherUpdateBtn" class="launcher-update"><b id="launcherUpdateTitle">Checking for updates…</b><span id="launcherUpdateText">v16 · Visual polish — auto-update is on.</span></button>
+      <p class="fine">Original cyberpunk world · Made in Québec by Yan</p>
+    </aside>
   </div>
+  <p class="rotate-hint">Tip: rotate your phone sideways for the full launcher.</p>
 </section>
 
 <nav id="bottombar" hidden>
