@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>HyperCity — cyberpunk hotel</title>  <script type="module" crossorigin src="./assets/index-DQNhXVlO.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HyperCity — cyberpunk hotel</title>  <script type="module" crossorigin src="./assets/index-BaEdlSLh.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/CanvasPool-DCdVFkcO.js">
   <link rel="modulepreload" crossorigin href="./assets/State-BtrmQ-On.js">
   <link rel="modulepreload" crossorigin href="./assets/canvasUtils-CUoQA6TC.js">
@@ -13,7 +13,7 @@
   <link rel="modulepreload" crossorigin href="./assets/GraphicsContext-BD2qhIQh.js">
   <link rel="modulepreload" crossorigin href="./assets/Graphics-tGkhPef6.js">
   <link rel="modulepreload" crossorigin href="./assets/TextStyle-CNJA_xO4.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CFzlSiXo.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-SWt6_ZxV.css">
 </head>
 <body>
 <div id="stage" aria-label="HyperCity room"></div>
@@ -34,8 +34,8 @@
   <div class="login-card">
     <div class="logo">⚡ HyperCity</div>
     <p class="tagline">The cyberpunk hotel. Your room, your crew, your neon.</p>
-    <div class="hotel-meta"><span class="online-pill"><i></i><span id="onlineCount">Demo rooms open</span></span><span class="version-pill">v12 · Neon Pulse + juice</span></div>
-    <div class="news-card"><b>Hotel news</b><span>v12 Neon Pulse: server action combos, 3-person room parties, daily fun quest + vibe streaks — plus quick emotes (1–8), room vibes (V) and sparkle juice. Badge rarity, 95 furni · NeoKai wardrobe · locker #13.</span></div>
+    <div class="hotel-meta"><span class="online-pill"><i></i><span id="onlineCount">Demo rooms open</span></span><span class="version-pill">v13 · Hi-res characters</span></div>
+    <div class="news-card"><b>Hotel news</b><span>v13: characters re-rendered at 2x supersample — crisp at phone zoom, same layered looks in all 8 directions. Plus Neon Pulse parties/combos, quick emotes (1–8), room vibes (V), badge rarity, 95 furni · NeoKai wardrobe · locker #13.</span></div>
     <label>Username <input id="user" autocomplete="username" maxlength="24" placeholder="Yan"></label>
     <label>Password <input id="pass" type="password" autocomplete="current-password" placeholder="••••••••"></label>
     <div class="row">
@@ -59,7 +59,7 @@
   </button>
   <div id="chatBar">
     <select id="chatMode" title="Chat mode" aria-label="Chat mode"><option value="say">Say</option><option value="shout">Shout</option><option value="whisper">Whisper</option></select>
-    <input id="chat" maxlength="240" placeholder="Say something…" autocomplete="off">
+    <input id="chat" maxlength="240" placeholder="Say something…" autocomplete="off" aria-label="Chat message">
     <button id="chatLogBtn" title="Chat history" aria-label="Chat history">☰</button>
     <button id="send" title="Send" aria-label="Send chat">➤</button>
   </div>
@@ -83,7 +83,7 @@
 <div id="partyBanner" hidden aria-live="polite"></div>
 <div id="roomWipe" hidden aria-hidden="true"></div>
 
-<aside id="panel" hidden>
+<aside id="panel" hidden role="dialog" aria-label="HyperCity panel">
   <div class="panel-grab" aria-hidden="true"></div><div class="panel-head"><span id="panelIcon" aria-hidden="true">◎</span><h2 id="panelTitle">Navigator</h2><button id="panelClose" title="Close (Esc)" aria-label="Close panel">✕</button></div>
   <div id="panelBody"></div>
 </aside>
@@ -92,7 +92,17 @@
 <aside id="chatLog" hidden><div class="chatlog-head"><b>Chat history</b><button id="chatLogClose" aria-label="Close chat history">✕</button></div><div id="chatLogBody"><p class="note">No messages yet.</p></div></aside>
 <div id="eventSlot" hidden></div>
 <div id="furniTip" hidden></div>
-<div id="toast" hidden></div>
+<div id="toast" hidden role="status" aria-live="polite"></div>
+<section id="onboard" hidden aria-label="Getting started tour">
+  <div class="onboard-head"><b id="onboardTitle">Welcome</b><span id="onboardStep">1/6</span></div>
+  <div class="onboard-dots" id="onboardDots" aria-hidden="true"></div>
+  <p id="onboardText"></p>
+  <div class="row onboard-row">
+    <button id="onboardAction" class="primary">Start</button>
+    <button id="onboardSkip">Skip tour</button>
+  </div>
+  <small class="onboard-note">First-run tour · progress saves on this device, resume anytime from Settings.</small>
+</section>
 <div id="placeHint" hidden>Click a tile to place · Esc to cancel</div>
 
 </body></html>
