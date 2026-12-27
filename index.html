@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>HyperCity — cyberpunk hotel</title>  <script type="module" crossorigin src="./assets/index-KNi5wBHM.js"></script>
+<title>HyperCity — cyberpunk hotel</title>  <script type="module" crossorigin src="./assets/index-DQNhXVlO.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/CanvasPool-DCdVFkcO.js">
   <link rel="modulepreload" crossorigin href="./assets/State-BtrmQ-On.js">
   <link rel="modulepreload" crossorigin href="./assets/canvasUtils-CUoQA6TC.js">
@@ -13,7 +13,7 @@
   <link rel="modulepreload" crossorigin href="./assets/GraphicsContext-BD2qhIQh.js">
   <link rel="modulepreload" crossorigin href="./assets/Graphics-tGkhPef6.js">
   <link rel="modulepreload" crossorigin href="./assets/TextStyle-CNJA_xO4.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DZKB0psS.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-CFzlSiXo.css">
 </head>
 <body>
 <div id="stage" aria-label="HyperCity room"></div>
@@ -34,8 +34,8 @@
   <div class="login-card">
     <div class="logo">⚡ HyperCity</div>
     <p class="tagline">The cyberpunk hotel. Your room, your crew, your neon.</p>
-    <div class="hotel-meta"><span class="online-pill"><i></i><span id="onlineCount">Demo rooms open</span></span><span class="version-pill">v11 · badge rarity + NeoKai</span></div>
-    <div class="news-card"><b>Hotel news</b><span>v11: badge rarity Common→Unique with live owner counts. Friends, groups, marketplace, daily rewards, mini-games, quests, Wired rules. 95 furni · NeoKai wardrobe · locker #13.</span></div>
+    <div class="hotel-meta"><span class="online-pill"><i></i><span id="onlineCount">Demo rooms open</span></span><span class="version-pill">v12 · Neon Pulse + juice</span></div>
+    <div class="news-card"><b>Hotel news</b><span>v12 Neon Pulse: server action combos, 3-person room parties, daily fun quest + vibe streaks — plus quick emotes (1–8), room vibes (V) and sparkle juice. Badge rarity, 95 furni · NeoKai wardrobe · locker #13.</span></div>
     <label>Username <input id="user" autocomplete="username" maxlength="24" placeholder="Yan"></label>
     <label>Password <input id="pass" type="password" autocomplete="current-password" placeholder="••••••••"></label>
     <div class="row">
@@ -73,6 +73,15 @@
     <button data-panel="settings" data-tip="Settings" title="Settings"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><small>Settings</small><span class="dot" hidden></span></button>
   </div>
 </nav>
+
+<div id="emoteBar" hidden>
+  <div id="comboChip" hidden></div>
+  <div id="emoteRow" role="group" aria-label="Quick emotes"></div>
+  <button id="vibeBtn" title="Room vibe — tap to change (your screen only)">☾ Chill</button>
+</div>
+<button id="funHud" hidden title="Neon Pulse — fun quest, streak and combos"></button>
+<div id="partyBanner" hidden aria-live="polite"></div>
+<div id="roomWipe" hidden aria-hidden="true"></div>
 
 <aside id="panel" hidden>
   <div class="panel-grab" aria-hidden="true"></div><div class="panel-head"><span id="panelIcon" aria-hidden="true">◎</span><h2 id="panelTitle">Navigator</h2><button id="panelClose" title="Close (Esc)" aria-label="Close panel">✕</button></div>
